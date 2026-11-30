@@ -1,18 +1,105 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lola Nadira Syafah · Portofolio</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head>
-<body><header><div class="bar"><a class="brand" href="#profil">Lola<span>.dev</span></a><nav><a href="#proyek" data-en="Projects">Proyek</a><a href="#prestasi" data-en="Achievements">Bilik Prestasi</a></nav><div class="switch"><button data-lang="id" aria-label="Bahasa Indonesia">ID</button><button data-lang="en" aria-label="English">EN</button></div><button id="theme" aria-label="Ganti tema">◐</button></div></header>
-<main><section id="profil" class="hero"><div><p class="eyebrow" data-en="Software engineering student">Pelajar rekayasa perangkat lunak</p><h1>Lola Nadira<br><em>Syafah.</em></h1><p class="bio" data-en="I explore web development by building small tools for everyday tasks. Here are my projects and course certificates.">Saya belajar membuat web lewat aplikasi kecil untuk kegiatan sehari-hari. Di sini saya membagikan proyek dan sertifikat belajar saya.</p><a class="cta" href="#proyek"><span data-en="Explore projects">Jelajahi proyek</span> ↓</a></div>
-<div class="art" aria-hidden="true"><div class="window"><div class="chrome"><span>● ● ●</span> profile.css</div><pre><b>.lola</b> {
-  display: grid;
-  gap: 1rem;
-  color: forestgreen;
-}</pre><div class="tiles"><i>{ }</i><i>&lt;/&gt;</i><i>JS</i></div></div></div></section>
-<section id="proyek"><h2 data-en="Mini projects">Proyek mini</h2><div class="projects">
-<button data-open="calc"><i>±</i><strong data-en="Calculator">Kalkulator</strong><small data-en="Work through everyday calculations.">Hitung operasi matematika sehari-hari.</small><span data-en="Open app ↗">Buka aplikasi ↗</span></button>
-<button data-open="schedule"><i>▦</i><strong data-en="Study schedule">Jadwal belajar</strong><small data-en="Explore a sample weekly study plan.">Lihat contoh rencana belajar mingguan.</small><span data-en="Open app ↗">Buka aplikasi ↗</span></button>
-<button data-open="todo"><i>✓</i><strong data-en="Task list">Daftar tugas</strong><small data-en="Keep track of tasks and mark them done.">Catat tugas dan tandai yang sudah selesai.</small><span data-en="Open app ↗">Buka aplikasi ↗</span></button></div></section>
-<section id="prestasi"><h2 data-en="Achievement gallery">Bilik Prestasi</h2><div class="gallery">
-<button data-open="html"><img src="sertifikat-html.jpg" alt="Introduction to HTML"><span class="issuer">Sololearn</span><strong>Introduction to HTML</strong><span class="view" data-en="View certificate ↗">Lihat sertifikat ↗</span></button>
-<button data-open="css"><img src="sertifikat-css.jpg" alt="Introduction to CSS"><span class="issuer">Sololearn</span><strong>Introduction to CSS</strong><span class="view" data-en="View certificate ↗">Lihat sertifikat ↗</span></button>
-<button data-open="js"><img src="sertifikat-javascript.jpg" alt="Introduction to JavaScript"><span class="issuer">Sololearn</span><strong>Introduction to JavaScript</strong><span class="view" data-en="View certificate ↗">Lihat sertifikat ↗</span></button></div></section></main><footer>© 2026 Lola Nadira Syafah</footer>
-<dialog aria-labelledby="dialog-title"><button id="close" aria-label="Tutup">×</button><h2 id="dialog-title"></h2><div id="content"></div></dialog></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Lola Nadira Syafah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navigasi -->
+    <header>
+        <div class="nav-container">
+            <h1 class="logo">Lola.<span>Dev</span></h1>
+            <select id="language" aria-label="Bahasa / Language">
+                <option value="id">Indonesia</option>
+                <option value="en">English</option>
+            </select>
+            <button aria-label="Ganti tema" id="theme-toggle" class="theme-btn">
+                ☾
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2 id="hero-name">Lola Nadira Syafah</h2>
+            <p id="hero-tagline" class="tagline" data-en="Software Engineering Student">Pelajar Rekayasa Perangkat Lunak</p>
+            <div class="social-buttons" id="social-container">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <h3 data-en="About Me">Tentang Saya</h3>
+        <p id="about-text" data-en="I study HTML, CSS, and JavaScript by building small web applications.">Saya belajar HTML, CSS, dan JavaScript melalui proyek aplikasi web sederhana.</p>
+        <div class="skills-container">
+            <h4 data-en="Skills">Keahlian</h4>
+            <div class="skills-list" id="skills-container">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects">
+        <h3 data-en="Mini App Projects">Proyek Mini Aplikasi</h3>
+        <div class="projects-grid" id="projects-container">
+            <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+    </section>
+
+    <section class="projects" id="prestasi">
+        <h3 data-en="Achievement Gallery">Bilik Prestasi</h3>
+        <div class="projects-grid">
+                <article class="project-card certificate-card">
+                    <a href="sertifikat-html.jpg" target="_blank" rel="noopener">
+                        <img src="sertifikat-html.jpg" alt="Introduction to HTML">
+                        <h4>Introduction to HTML</h4>
+                        <span data-en="View certificate">Lihat sertifikat</span>
+                    </a>
+                    <a class="download" href="sertifikat-html.jpg" download data-en="Download">Unduh</a>
+                </article>
+                <article class="project-card certificate-card">
+                    <a href="sertifikat-css.jpg" target="_blank" rel="noopener">
+                        <img src="sertifikat-css.jpg" alt="Introduction to CSS">
+                        <h4>Introduction to CSS</h4>
+                        <span data-en="View certificate">Lihat sertifikat</span>
+                    </a>
+                    <a class="download" href="sertifikat-css.jpg" download data-en="Download">Unduh</a>
+                </article>
+                <article class="project-card certificate-card">
+                    <a href="sertifikat-javascript.jpg" target="_blank" rel="noopener">
+                        <img src="sertifikat-javascript.jpg" alt="Introduction to JavaScript">
+                        <h4>Introduction to JavaScript</h4>
+                        <span data-en="View certificate">Lihat sertifikat</span>
+                    </a>
+                    <a class="download" href="sertifikat-javascript.jpg" download data-en="Download">Unduh</a>
+                </article>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p data-en="© 2026 Lola Nadira Syafah. All rights reserved.">© 2026 Lola Nadira Syafah. Hak cipta dilindungi.</p>
+    </footer>
+
+    <!-- MODAL / POP-UP UNTUK APLIKASI MINI -->
+    <div class="modal" id="app-modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal">&times;</span>
+            <h3 id="modal-title">Nama Aplikasi</h3>
+            <div id="modal-body">
+                <!-- Konten aplikasi mini dimuat dinamis di sini -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Terhubung -->
+    <script src="script.js"></script>
+</body>
+</html>

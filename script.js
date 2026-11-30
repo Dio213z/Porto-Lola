@@ -1,144 +1,178 @@
-const $ = selector => document.querySelector(selector);
-function read(key, fallback) {
-  try { return JSON.parse(localStorage.getItem('lola.' + key)) ?? fallback; }
-  catch { return fallback; }
-}
-function save(key, value) {
-  try { localStorage.setItem('lola.' + key, JSON.stringify(value)); } catch {}
-}
-let language = read('language', 'id') === 'en' ? 'en' : 'id';
-let dark = read('dark', false);
-const tr = (id, en) => language === 'id' ? id : en;
-const labels = [...document.querySelectorAll('[data-en]')];
-labels.forEach(el => el.dataset.id = el.textContent);
-function update() {
-  document.documentElement.lang = language;
-  document.documentElement.classList.toggle('dark', dark);
-  document.title = 'Lola Nadira Syafah · ' + tr('Portofolio','Portfolio');
-  labels.forEach(el => el.textContent = el.dataset[language]);
-  document.querySelectorAll('[data-lang]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === language)));
-  $('#theme').setAttribute('aria-label', tr('Tema gelap','Dark theme'));
-  $('#theme').setAttribute('aria-pressed', String(dark));
-  $('#close').setAttribute('aria-label', tr('Tutup','Close'));
-}
-document.querySelectorAll('[data-lang]').forEach(btn => btn.onclick = () => {
-  language = btn.dataset.lang; save('language',language); update();
-});
-$('#theme').onclick = () => { dark = !dark; save('dark',dark); update(); };
-update();
+document.addEventListener("DOMContentLoaded", () => {
+    const language = document.getElementById("language");
+    const translate = (id, en) => language.value === "en" ? en : id;
+    const labels = document.querySelectorAll("[data-en]");
+    labels.forEach(label => label.dataset.id = label.textContent);
+    const projects = [
+        { id: "calculator", icon: "±", title: ["Kalkulator", "Calculator"], desc: ["Hitung operasi matematika dasar.", "Perform basic calculations."] },
+        { id: "schedule", icon: "▦", title: ["Jadwal Belajar", "Study Schedule"], desc: ["Lihat contoh jadwal belajar.", "View a sample study schedule."] },
+        { id: "todo", icon: "✓", title: ["Daftar Tugas", "To-Do List"], desc: ["Tambah dan hapus tugas.", "Add and remove tasks."] }
+    ];
 
-const content = $('#content');
-const dialog = $('dialog');
-$('#close').onclick = () => dialog.close();
-dialog.onclick = event => { if (event.target === dialog && !inside(event,dialog)) dialog.close(); };
-function inside(event, el) {
-  const r = el.getBoundingClientRect();
-  return event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom;
-}
-document.querySelectorAll('[data-open]').forEach(btn => btn.onclick = () => {
-  content.replaceChildren();
-  $('#dialog-title').textContent = btn.querySelector('strong').textContent;
-  const img = btn.querySelector('img');
-  dialog.classList.toggle('certificate', Boolean(img));
-  if (img) {
-    const link = document.createElement('a');
-    link.href = img.getAttribute('src'); link.download = link.href.split('/').pop();
-    link.textContent = tr('Unduh sertifikat','Download certificate');
-    content.append(img.cloneNode(),link);
-  } else {
-    ({calc: calculator, schedule, todo})[btn.dataset.open]();
-  }
-  dialog.showModal();
-});
-
-function calculator() {
-  const screen = document.createElement('output');
-  screen.className = 'screen'; screen.textContent = '0';
-  const keys = document.createElement('div'); keys.className = 'keys';
-  content.append(screen,keys);
-  let expression = '', finished = false;
-  function evaluate(input) {
-    const tokens = input.match(/(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[+−×÷]/gi) || [];
-    if (tokens.join('') !== input) return NaN;
-    let i = 0;
-    function number() {
-      const sign = tokens[i] === '−' ? (i++, -1) : 1;
-      return sign * Number(tokens[i++]);
-    }
-    function term() {
-      let result = number();
-      while (['×','÷'].includes(tokens[i])) {
-        const op = tokens[i++], next = number();
-        result = op === '×' ? result * next : result / next;
-      }
-      return result;
-    }
-    let result = term();
-    while (['+','−'].includes(tokens[i])) {
-      const op = tokens[i++], next = term();
-      result += op === '+' ? next : -next;
-    }
-    return i === tokens.length ? result : NaN;
-  }
-  for (const key of ['C','⌫','÷','×','7','8','9','−','4','5','6','+','1','2','3','=','0','.']) {
-    const btn = document.createElement('button'); btn.textContent = key;
-    keys.append(btn);
-    btn.onclick = () => {
-      if (key === '=') {
-        const result = evaluate(expression);
-        expression = Number.isFinite(result) ? String(Number(result.toPrecision(12))).replace(/^-/,'−') : '';
-        screen.textContent = expression || tr('Operasi tidak valid','Invalid operation');
-        finished = true; return;
-      }
-      if (key === 'C') expression = '';
-      else if (key === '⌫') expression = expression.slice(0,-1);
-      else { if (finished && /[\d.]/.test(key)) expression = ''; expression += key; }
-      finished = false; screen.textContent = expression || '0';
-    };
-  }
-}
-function schedule() {
-  const rows = [
-    ['Senin','Monday','Struktur HTML','HTML structure'],
-    ['Selasa','Tuesday','Tata letak CSS','CSS layouts'],
-    ['Rabu','Wednesday','Dasar JavaScript','JavaScript basics'],
-    ['Kamis','Thursday','Latihan proyek mini','Mini project practice'],
-    ['Jumat','Friday','Uji dan perbaiki aplikasi','Test and refine an app']
-  ];
-  const table = document.createElement('table');
-  table.innerHTML = '<caption>' + tr('Contoh jadwal mingguan','Sample weekly schedule') + '</caption><thead><tr><th>' + tr('Hari','Day') + '</th><th>' + tr('Materi','Topic') + '</th></tr></thead>';
-  const body = table.createTBody();
-  rows.forEach(([id,en,topic,english]) => {
-    const row = body.insertRow();
-    row.insertCell().textContent = tr(id,en);
-    row.insertCell().textContent = tr(topic,english);
-  });
-  content.append(table);
-}
-let tasks = read('tasks',[]);
-function todo() {
-  const form = document.createElement('form');
-  const field = document.createElement('input'); field.required = true;
-  field.placeholder = tr('Tugas baru','New task'); field.setAttribute('aria-label',field.placeholder);
-  const add = document.createElement('button'); add.textContent = tr('Tambah','Add');
-  const list = document.createElement('ul');
-  form.append(field,add); content.append(form,list);
-  function render() {
-    list.replaceChildren();
-    tasks.forEach((task,index) => {
-      const item = document.createElement('li'), label = document.createElement('label');
-      const check = document.createElement('input'); check.type = 'checkbox'; check.checked = task.done;
-      const name = document.createElement('span'); name.textContent = task.text;
-      const remove = document.createElement('button'); remove.textContent = tr('Hapus','Delete');
-      check.onchange = () => { task.done = check.checked; save('tasks',tasks); };
-      remove.onclick = () => { tasks.splice(index,1); save('tasks',tasks); render(); };
-      label.append(check,name); item.append(label,remove); list.append(item);
+    // Render Skills
+    const skillsContainer = document.getElementById("skills-container");
+    ["HTML", "CSS", "JavaScript"].forEach(skill => {
+        const badge = document.createElement("span");
+        badge.className = "skill-badge";
+        badge.innerText = skill;
+        skillsContainer.appendChild(badge);
     });
-  }
-  form.onsubmit = e => {
-    e.preventDefault();
-    if (!field.value.trim()) return;
-    tasks.push({text:field.value.trim(),done:false}); save('tasks',tasks); field.value = ''; render(); field.focus();
-  };
-  render();
-}
+
+    const projectsContainer = document.getElementById("projects-container");
+    function applyLanguage() {
+        document.documentElement.lang = language.value;
+        document.title = translate("Portofolio", "Portfolio") + " | Lola Nadira Syafah";
+        document.getElementById("theme-toggle").setAttribute("aria-label", translate("Ganti tema", "Switch theme"));
+        labels.forEach(label => label.textContent = label.dataset[language.value]);
+        projectsContainer.replaceChildren();
+        projects.forEach(proj => {
+            const card = document.createElement("div");
+            card.className = "project-card";
+            card.innerHTML = `
+                <i aria-hidden="true">${proj.icon}</i>
+                <h4>${translate(...proj.title)}</h4>
+                <p>${translate(...proj.desc)}</p>
+            `;
+            card.addEventListener("click", () => openModalApp(proj.id, translate(...proj.title)));
+            projectsContainer.appendChild(card);
+        });
+    }
+    language.addEventListener("change", applyLanguage);
+    applyLanguage();
+
+    // 2. SISTEM DARK / LIGHT MODE TOGGLE
+    const themeToggle = document.getElementById("theme-toggle");
+    themeToggle.addEventListener("click", () => {
+        const currentTheme = document.documentElement.getAttribute("data-theme");
+        if (currentTheme === "dark") {
+            document.documentElement.removeAttribute("data-theme");
+            themeToggle.innerHTML = '☾';
+        } else {
+            document.documentElement.setAttribute("data-theme", "dark");
+            themeToggle.innerHTML = '☀';
+        }
+    });
+
+    // 3. SYSTEM INTERAKTIF MODAL POP-UP
+    const modal = document.getElementById("app-modal");
+    const closeModal = document.getElementById("close-modal");
+    
+    closeModal.addEventListener("click", () => {
+        modal.style.display = "none";
+    });
+
+    window.addEventListener("click", (e) => {
+        if (e.target === modal) modal.style.display = "none";
+    });
+
+    function openModalApp(appId, appTitle) {
+        document.getElementById("modal-title").innerText = appTitle;
+        const body = document.getElementById("modal-body");
+        body.innerHTML = ""; // Bersihkan isi modal sebelumnya
+        modal.style.display = "flex";
+
+        // Router Aplikasi Mini
+        if (appId === "calculator") {
+            initCalculator(body);
+        } else if (appId === "schedule") {
+            initSchedule(body);
+        } else if (appId === "todo") {
+            initToDoList(body);
+        }
+    }
+
+    // ==========================================
+    // LOGIKA APLIKASI MINI DI DALAM MODAL
+    // ==========================================
+
+    // A. SISTEM LOGIKA KALKULATOR
+    function initCalculator(container) {
+        container.innerHTML = `
+            <input type="text" class="calc-screen" id="calc-display" readonly value="0">
+            <div class="calc-buttons">
+                <button class="calc-btn op" value="C">C</button>
+                <button class="calc-btn op" value="Back">⌫</button>
+                <button class="calc-btn op" value="/">/</button>
+                <button class="calc-btn op" value="*">*</button>
+                <button class="calc-btn" value="7">7</button><button class="calc-btn" value="8">8</button><button class="calc-btn" value="9">9</button>
+                <button class="calc-btn op" value="-">-</button>
+                <button class="calc-btn" value="4">4</button><button class="calc-btn" value="5">5</button><button class="calc-btn" value="6">6</button>
+                <button class="calc-btn op" value="+">+</button>
+                <button class="calc-btn" value="1">1</button><button class="calc-btn" value="2">2</button><button class="calc-btn" value="3">3</button>
+                <button class="calc-btn op" style="grid-row: span 2; height:100%" value="=">=</button>
+                <button class="calc-btn" style="grid-column: span 2;" value="0">0</button><button class="calc-btn" value=".">.</button>
+            </div>
+        `;
+        const display = document.getElementById("calc-display");
+        let currentInput = "";
+
+        container.querySelectorAll(".calc-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const val = btn.value;
+                if (val === "C") {
+                    currentInput = "";
+                    display.value = "0";
+                } else if (val === "Back") {
+                    currentInput = currentInput.slice(0, -1);
+                    display.value = currentInput || "0";
+                } else if (val === "=") {
+                    try {
+                        currentInput = String(new Function(`return ${currentInput}`)());
+                        display.value = currentInput;
+                    } catch {
+                        display.value = "Error";
+                        currentInput = "";
+                    }
+                } else {
+                    if (display.value === "0" && !isNaN(val)) currentInput = "";
+                    currentInput += val;
+                    display.value = currentInput;
+                }
+            });
+        });
+    }
+
+    // B. SISTEM RENDER JADWAL BELAJAR
+    function initSchedule(container) {
+        let tableHTML = `
+            <table class="schedule-table">
+                <thead>
+                    <tr><th>${translate("Hari","Day")}</th><th>${translate("Mata Pelajaran","Subject")}</th></tr>
+                </thead>
+                <tbody>
+        `;
+        [{day: translate("Senin","Monday"), subjects: ["HTML"]}, {day: translate("Rabu","Wednesday"), subjects: ["CSS"]}, {day: translate("Jumat","Friday"), subjects: ["JavaScript"]}].forEach(item => {
+            tableHTML += `<tr><td><strong>${item.day}</strong></td><td>${item.subjects.join(", ")}</td></tr>`;
+        });
+        tableHTML += `</tbody></table>`;
+        container.innerHTML = tableHTML;
+    }
+
+    // C. SISTEM LOGIKA TO-DO LIST (TAMBAH / HAPUS TUGAS)
+    function initToDoList(container) {
+        container.innerHTML = `
+            <div class="todo-input-group">
+                <input type="text" id="todo-in" placeholder="${translate("Tambah tugas baru...", "Add a new task...")}">
+                <button id="todo-add">${translate("Tambah","Add")}</button>
+            </div>
+            <ul class="todo-list" id="todo-ul"></ul>
+        `;
+        const input = document.getElementById("todo-in");
+        const addBtn = document.getElementById("todo-add");
+        const ul = document.getElementById("todo-ul");
+
+        addBtn.addEventListener("click", () => {
+            if (input.value.trim() === "") return;
+            const li = document.createElement("li");
+            li.className = "todo-item";
+            li.innerHTML = `
+                <span></span>
+                <button class="del-task">${translate("Hapus","Delete")}</button>
+            `;
+            li.querySelector("span").textContent = input.value;
+            li.querySelector(".del-task").addEventListener("click", () => li.remove());
+            ul.appendChild(li);
+            input.value = "";
+        });
+    }
+});
