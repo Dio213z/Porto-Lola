@@ -60,3 +60,38 @@ footer a {text-decoration:underline;text-underline-offset:4px}
   .projects button i {margin-bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Lavender stationery and a little cat peeking over the photo. */
+html{--bg:#fcf8ff;--ink:#382745;--muted:#65516f;--accent:#754694;--rule:#d9c5e6;--card:#fffcff}
+html.dark{--bg:#201827;--ink:#f6e9ff;--muted:#d8c3e3;--accent:#d5a9f1;--rule:#624c71;--card:#302439}
+body{font-family:"Trebuchet MS","Segoe UI",sans-serif}
+.brand{font-style:italic}.hero{gap:6%;padding-block:clamp(42px,6vw,82px)}
+h1,h2,strong{font-family:Georgia,serif}
+.eyebrow{letter-spacing:.12em;font-weight:700}
+.cta,.switch [aria-pressed=true]{background:#684085;color:white}
+.portrait-frame{background-color:#ebdbf7;background-image:linear-gradient(90deg,#d6bce54f 50%,transparent 50%),linear-gradient(#d6bce54f 50%,transparent 50%);background-size:28px 28px;border-radius:48% 48% 22px 22px;padding-bottom:32px}
+.portrait-frame::before{border:2px dashed #bd99d1}
+.portrait{border-color:#fffafd;box-shadow:6px 9px #be9dd1}
+.kitten{position:absolute;width:106px;height:94px;bottom:10px;right:8%;transform:rotate(7deg);filter:drop-shadow(2px 4px 0 #a782b9);animation:peek 3s ease-in-out infinite alternate}
+.kitten i{position:absolute;display:block}
+.kitten .ear{width:40px;height:50px;top:0;background:#55385f;clip-path:polygon(5% 0,100% 68%,8% 100%)}
+.ear:after{content:"";position:absolute;inset:6px;background:#edb6ca;clip-path:inherit}
+.ear.left{left:3px}.ear.right{right:3px;transform:scaleX(-1)}
+.face{position:absolute;inset:20px 0 8px;border:3px solid #55385f;background:#fff7ec;border-radius:48% 48% 42% 42%}
+.eye{top:24px;width:9px;height:11px;border-radius:50%;background:#402747}.eye.left{left:24px}.eye.right{right:24px}
+.nose{width:10px;height:7px;left:calc(50% - 5px);top:35px;background:#b96384;border-radius:50% 50% 80% 80%}
+.cheek{width:16px;height:7px;background:#f6bdc9;border-radius:50%;top:37px}.cheek.left{left:9px}.cheek.right{right:9px}
+.paw{width:27px;height:18px;border:2px solid #55385f;background:#fff7ec;border-radius:50%;bottom:0}.paw.left{left:16px}.paw.right{right:16px}
+@keyframes peek{to{transform:rotate(2deg) translateY(-4px)}}
+#tentang{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,6vw,80px);align-items:start}
+#tentang p{line-height:1.8;color:var(--muted);margin-bottom:0}
+.education{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:22px}
+.education h3{margin:0 0 12px}.education dl{margin:0}.education dt{font-size:12px;color:var(--accent);font-weight:bold}.education dd{margin:0 0 6px}
+.skills progress{grid-column:1/-1;width:100%;accent-color:var(--accent);height:8px}
+#keahlian{background:var(--card);box-shadow:4px 5px 0 var(--rule)}
+.projects i{background:#eedcfb;color:#62347b}.projects button:nth-child(2) i{background:#f6dee8}.projects button:nth-child(3) i{background:#e4defa}
+.projects button,.gallery button{box-shadow:0 3px 0 var(--rule)}
+#kontak{background:#4e325f;color:#fff4ff}#kontak address a{border-color:#ac8abb}
+dialog::backdrop{background:#2a143bbb}
+@media(max-width:720px){#tentang{grid-template-columns:1fr}.kitten{scale:.78;transform-origin:bottom right}.bar nav{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.kitten{animation:none}}
